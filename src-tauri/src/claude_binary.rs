@@ -202,7 +202,8 @@ fn try_which_command() -> Option<ClaudeInstallation> {
                 path,
                 version,
                 source: "which".to_string(),
-                installation_type: InstallationType::System,
+				// Add the missing field with a valid value
+				installation_type: InstallationType::System, // Or ::System, etc.
             })
         }
         _ => None,
@@ -223,6 +224,8 @@ fn find_nvm_installations() -> Vec<ClaudeInstallation> {
                 path: claude_path.to_string_lossy().to_string(),
                 version,
                 source: "nvm-active".to_string(),
+				// Add the missing field with a valid value
+				installation_type: InstallationType::System, // Or ::System, etc.
             });
         }
     }
